@@ -2,19 +2,58 @@
 set -eu
 
 PLUGIN_DIR="${OC_PLUGIN_DIR:-$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)}"
+OLD_PATH="/usr/data/opencreator/plugins/c5-patches"
 
-echo "[C5 Patches] Checking native plugin modules..."
+remove_stale_link() {
+    LINK="$1"
 
-for MODULE in \
-    c5_pickup_patch.py \
-    afc_restore_patch.py \
-    kalico_runtime_patch.py
-do
+    if [ -L "$LINK" ]; then
+        TARGET="$(readlink "$LINK" 2>/dev/null || true)"
+
+        case "$TARGET" in
+            "$OLD_PATH"/*)
+                rm -f "$LINK"
+                echo "[C5 Patches] Removed legacy link: $LINK"
+                ;;
+        esac
+    fi
+}
+
+echo "[C5 Patches] Cleaning legacy integrations..."
+
+# Legacy Klipper links
+for MODULE in c5_pickup_patch.py afc_restore_patch.py; do
+    remove_stale_link \
+        "/usr/data/opencreator/klipper/klipper/klippy/extras/$MODULE"
+done
+
+# Legacy Moonraker component
+remove_stale_link \
+    "/usr/prog/moonraker/moonraker/moonraker/components/kalico_runtime_patch.py"
+
+# Legacy shared manager link
+remove_stale_link \
+    "/usr/data/opencreator/scripts/c5-patches.py"
+
+echo "[C5 Patches] Checking plugin modules..."
+
+for MODULE in c5_pickup_patch.py afc_restore_patch.py; do
     if [ ! -f "$PLUGIN_DIR/scripts/$MODULE" ]; then
         echo "[C5 Patches] ERROR: Missing module: $MODULE"
         exit 1
     fi
 done
 
+if [ ! -f "$PLUGIN_DIR/moonraker/kalico_runtime_patch.py" ]; then
+    echo "[C5 Patches] ERROR: Missing Moonraker component."
+    exit 1
+fi
+
+if [ ! -f "$PLUGIN_DIR/scripts/c5-patches.sh" ]; then
+    echo "[C5 Patches] ERROR: Missing startup script."
+    exit 1
+fi
+
+echo "[C5 Patches] Cleanup completed."
 echo "[C5 Patches] All modules verified."
-echo "[C5 Patches] Native installation completed."
+echo "[C5 Patches] Installation checks completed."

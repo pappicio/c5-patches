@@ -1,4 +1,3 @@
-
 {
   "id": "c5-patches",
   "name": "Creator 5 Patches",
@@ -9,7 +8,7 @@
     "scripts/afc_restore_patch.py"
   ],
   "moonraker_components": [
-    "scripts/kalico_runtime_patch.py"
+    "moonraker/kalico_runtime_patch.py"
   ],
   "startup": [
     {
