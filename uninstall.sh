@@ -29,6 +29,13 @@ fi
 # Remove integrations managed by the original patch manager.
 "$PYTHON" "$SOURCE" --uninstall
 
+# Remove our Moonraker component section (the component file goes away with the plugin)
+MRCONF="/usr/data/opencreator/klipper/config/moonraker.conf"
+if [ -f "$MRCONF" ] && grep -q "^\[klippy_not_ready_patch\]" "$MRCONF"; then
+    sed -i '/^\[klippy_not_ready_patch\]$/d' "$MRCONF"
+    echo "[C5 Patches] Removed [klippy_not_ready_patch] from moonraker.conf"
+fi
+
 # Remove the Moonraker start delay from 20-msmr.sh
 sh "$PLUGIN_DIR/scripts/msmr-wait.sh" --uninstall || true
 

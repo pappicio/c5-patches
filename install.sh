@@ -67,6 +67,17 @@ if [ ! -f "$PLUGIN_DIR/scripts/c5-patches.sh" ]; then
     exit 1
 fi
 
+# Moonraker carica un componente solo se ha la sua sezione in moonraker.conf
+MRCONF="/usr/data/opencreator/klipper/config/moonraker.conf"
+if [ -f "$MRCONF" ]; then
+    for COMP in kalico_runtime_patch klippy_not_ready_patch; do
+        if ! grep -q "^\[$COMP\]" "$MRCONF"; then
+            printf '\n[%s]\n' "$COMP" >> "$MRCONF"
+            echo "[C5 Patches] Added [$COMP] to moonraker.conf"
+        fi
+    done
+fi
+
 echo "[C5 Patches] Cleanup completed."
 echo "[C5 Patches] All modules verified."
 echo "[C5 Patches] Installation checks completed."
