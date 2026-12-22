@@ -1,8 +1,8 @@
 {
   "id": "c5-patches",
   "name": "Creator 5 Patches",
-  "version": "1.1.4",
-  "description": "Custom patches for the FlashForge Creator 5.",
+  "version": "1.1.5",
+  "description": "Custom patches for the FlashForge Creator 5 (Moonraker waits for the Klipper socket at boot).",
   "klippy_extras": [
     "scripts/c5_pickup_patch.py",
     "scripts/afc_restore_patch.py"

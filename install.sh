@@ -49,6 +49,14 @@ if [ ! -f "$PLUGIN_DIR/moonraker/kalico_runtime_patch.py" ]; then
     exit 1
 fi
 
+if [ ! -f "$PLUGIN_DIR/scripts/msmr-wait.sh" ]; then
+    echo "[C5 Patches] ERROR: Missing msmr-wait.sh."
+    exit 1
+fi
+
+# Apply the Moonraker start delay now too (active from the next boot)
+sh "$PLUGIN_DIR/scripts/msmr-wait.sh" || true
+
 if [ ! -f "$PLUGIN_DIR/scripts/c5-patches.sh" ]; then
     echo "[C5 Patches] ERROR: Missing startup script."
     exit 1

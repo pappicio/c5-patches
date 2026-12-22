@@ -29,6 +29,9 @@ fi
 # Remove integrations managed by the original patch manager.
 "$PYTHON" "$SOURCE" --uninstall
 
+# Remove the Moonraker start delay from 20-msmr.sh
+sh "$PLUGIN_DIR/scripts/msmr-wait.sh" --uninstall || true
+
 # Remove the legacy shared manager link, if it belongs to this plugin.
 if [ -L "$MANAGER" ] &&
    [ "$(readlink -f "$MANAGER" 2>/dev/null || true)" = "$(readlink -f "$SOURCE")" ]; then
