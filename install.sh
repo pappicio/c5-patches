@@ -12,6 +12,8 @@ remove_stale_link() {
 
         case "$TARGET" in
             "$OLD_PATH"/*)
+                # OLD_PATH coincide con la cartella attuale del plugin: togli solo i link rotti
+                [ -e "$LINK" ] && return 0
                 rm -f "$LINK"
                 echo "[C5 Patches] Removed legacy link: $LINK"
                 ;;
@@ -44,19 +46,21 @@ for MODULE in c5_pickup_patch.py afc_restore_patch.py; do
     fi
 done
 
-if [ ! -f "$PLUGIN_DIR/moonraker/kalico_runtime_patch.py" ]; then
-    echo "[C5 Patches] ERROR: Missing Moonraker component."
-    exit 1
-fi
+for f in kalico_runtime_patch.py klippy_not_ready_patch.py; do
+    if [ ! -f "$PLUGIN_DIR/moonraker/$f" ]; then
+        echo "[C5 Patches] ERROR: Missing Moonraker component: $f"
+        exit 1
+    fi
+done
 
-for f in msmr-wait.sh msmr_wait.py klippy_wait.py; do
+for f in msmr-wait.sh msmr_wait.py; do
     [ -f "$PLUGIN_DIR/scripts/$f" ] && continue
     echo "[C5 Patches] ERROR: Missing $f."
     exit 1
 done
 
-# Apply the Moonraker start delay now too (active from the next boot)
-sh "$PLUGIN_DIR/scripts/msmr-wait.sh" || true
+# Remove the old Moonraker start delay from 20-msmr.sh (replaced by klippy_not_ready_patch.py)
+sh "$PLUGIN_DIR/scripts/msmr-wait.sh" --uninstall || true
 
 if [ ! -f "$PLUGIN_DIR/scripts/c5-patches.sh" ]; then
     echo "[C5 Patches] ERROR: Missing startup script."

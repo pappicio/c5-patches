@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# C5 Patches - Moonraker parte solo quando Klipper e' avviato (stato ready/error/shutdown).
+# C5 Patches - gestione dell'attesa di Klipper in 20-msmr.sh.
+# Dalla 1.2.0 il plugin la usa solo con --uninstall (pulizia): il problema e' risolto
+# dal componente Moonraker klippy_not_ready_patch.py.
 #
 # Inserisce in 20-msmr.sh, prima di 'log_launcher "Launching Moonraker..."', una chiamata
 # a klippy_wait.py. Toglie le versioni vecchie dell'attesa (solo il file /tmp/uds, anche
