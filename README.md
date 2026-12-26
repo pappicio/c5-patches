@@ -2,6 +2,9 @@
 
 Custom patches for the FlashForge Creator 5 (Mainsail no longer stops on 'Method not found' while Klipper starts).
 
+> **Disclaimer:** use this plugin at your own risk. The author takes no responsibility for any damage to the printer,
+> to prints, to property or to people caused by using it.
+
 ```sh
 oc-plugin install https://github.com/pappicio/c5-patches
 ```
