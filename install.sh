@@ -3,6 +3,8 @@ set -eu
 
 PLUGIN_DIR="${OC_PLUGIN_DIR:-$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)}"
 OLD_PATH="/usr/data/opencreator/plugins/c5-patches"
+# Other side (SoC / SBC), mDNS, API Server and Mode Monitor: asks, and installs only what is missing. Never fatal.
+sh "$PLUGIN_DIR/scripts/oc-peer.sh" soc "${1:-}" || true
 
 remove_stale_link() {
     LINK="$1"
