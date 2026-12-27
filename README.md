@@ -9,6 +9,9 @@ Custom patches for the FlashForge Creator 5 (Mainsail no longer stops on 'Method
 oc-plugin install https://github.com/pappicio/c5-patches
 ```
 
+It installs only on the printer. For the SBC (tunneled mode):
+[oc-tunneled-c5-pickup-patch](https://github.com/pappicio/oc-tunneled-c5-pickup-patch), [oc-tunneled-afc-restore-patch](https://github.com/pappicio/oc-tunneled-afc-restore-patch), [oc-tunneled-kalico-update-fix](https://github.com/pappicio/oc-tunneled-kalico-update-fix).
+
 ## What it installs or checks
 
 The OpenCreator plugins work together, so installing or updating any of them checks that these are present on both
