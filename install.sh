@@ -80,6 +80,12 @@ if [ -f "$MRCONF" ]; then
     done
 fi
 
+# The sections of the two Klipper patches are in config/c5-patches.cfg, linked by oc-plugin: before, they were written by hand
+PYTHON="/usr/data/python-hf/bin/python3"
+[ -x "$PYTHON" ] || PYTHON="$(command -v python3 || true)"
+[ -z "$PYTHON" ] || "$PYTHON" -I "$PLUGIN_DIR/scripts/move_sections.py" /usr/data/opencreator/klipper/config/my-printer.cfg c5-patches \
+    c5_pickup_patch afc_restore_patch || echo "[C5 Patches] WARNING: my-printer.cfg not cleaned."
+
 echo "[C5 Patches] Cleanup completed."
 echo "[C5 Patches] All modules verified."
 echo "[C5 Patches] Installation checks completed."

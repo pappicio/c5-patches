@@ -27,6 +27,7 @@ machines, and installs the missing ones:
 
 For itself, this plugin also installs or checks:
 
+- its Klipper sections `[c5_pickup_patch]` and `[afc_restore_patch]`, in `config/c5-patches.cfg` (before 1.3.0 they were added by hand to `my-printer.cfg`: the update moves them)
 - its sections in `moonraker.conf`; removes the links of older versions
 
 - **At install** it asks if an SBC is connected. If yes, it asks IP address (suggested when `opencreatorsbc.local` answers), user `[pi]`,

@@ -1,7 +1,7 @@
 {
   "id": "c5-patches",
   "name": "Creator 5 Patches",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "description": "Custom patches for the FlashForge Creator 5 (Mainsail no longer stops on 'Method not found' while Klipper starts).",
   "install_on": "printer",
   "requires": {
@@ -12,6 +12,7 @@
     "scripts/c5_pickup_patch.py",
     "scripts/afc_restore_patch.py"
   ],
+  "klipper_config": "config/c5-patches.cfg",
   "moonraker_components": [
     "moonraker/kalico_runtime_patch.py",
     "moonraker/klippy_not_ready_patch.py"
