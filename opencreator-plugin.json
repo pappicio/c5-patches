@@ -2,7 +2,7 @@
   "id": "c5-patches",
   "name": "Creator 5 Patches (replaced)",
   "version": "2.0.0",
-  "description": "Replaced by three plugins, one for each patch: oc-c5-pickup-patch, oc-afc-restore-patch and oc-kalico-update-fix. This last version installs them in its place, then removes itself.",
+  "description": "Replaced by three plugins, one for each patch: oc-c5-pickup-patch, oc-afc-restore-patch and oc-kalico-update-fix. This last version installs them in its place, then removes itself. Provided as is, without any warranty: the author accepts no liability of any kind for any damage. Whoever installs or uses it does so at their own risk and under their own full responsibility.",
   "author": "pappicio",
   "homepage": "https://github.com/pappicio/c5-patches",
   "install_on": "printer",
